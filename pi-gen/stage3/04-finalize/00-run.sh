@@ -25,7 +25,8 @@ set -e
 # --- Image size optimization (litclock-dev#112) ---
 
 # Protect runtime libraries from being auto-removed with build deps
-apt-mark manual libgcc-s1 || true
+# (libopenblas0-pthread + libgfortran5 are linked by piwheels' armv6l numpy wheel)
+apt-mark manual libgcc-s1 libopenblas0-pthread libgfortran5 || true
 
 # Remove build-only dependencies no longer needed
 apt-get purge -y --auto-remove \

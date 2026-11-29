@@ -16,6 +16,8 @@ tk8.6-dev
 libharfbuzz-dev
 libfribidi-dev
 libxcb1-dev
+libopenblas0-pthread
+libgfortran5
 wireless-tools
 jq
 fortunes

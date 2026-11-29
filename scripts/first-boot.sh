@@ -88,7 +88,7 @@ display_message() {
 
     if [[ -f "$INSTALL_DIR/src/eink_display.py" ]]; then
         cd "$INSTALL_DIR" || return
-        timeout 20 "$PYTHON" src/eink_display.py status --catalog-prefix "$prefix" "$@" || true
+        timeout 40 "$PYTHON" src/eink_display.py status --catalog-prefix "$prefix" "$@" || true
     fi
 }
 
@@ -152,7 +152,7 @@ display_message_strict() {
 
     [[ -f "$INSTALL_DIR/src/eink_display.py" ]] || return 1
     cd "$INSTALL_DIR" || return 1
-    timeout 20 "$PYTHON" src/eink_display.py status --catalog-prefix "$prefix" "$@"
+    timeout 40 "$PYTHON" src/eink_display.py status --catalog-prefix "$prefix" "$@"
 }
 
 update_issue_hotspot() {
@@ -241,7 +241,7 @@ display_hotspot() {
 
     if [[ -f "$INSTALL_DIR/src/eink_display.py" ]]; then
         cd "$INSTALL_DIR" || return
-        timeout 20 "$PYTHON" src/eink_display.py hotspot "$ssid" "$password" "$ip" || true
+        timeout 40 "$PYTHON" src/eink_display.py hotspot "$ssid" "$password" "$ip" || true
     fi
 }
 
@@ -253,7 +253,7 @@ display_qr() {
 
     if [[ -f "$INSTALL_DIR/src/eink_display.py" ]]; then
         cd "$INSTALL_DIR" || return
-        timeout 20 "$PYTHON" src/eink_display.py qr "$url" ${title:+--title "$title"} ${caption:+--caption "$caption"} || true
+        timeout 40 "$PYTHON" src/eink_display.py qr "$url" ${title:+--title "$title"} ${caption:+--caption "$caption"} || true
     fi
 }
 

@@ -196,17 +196,17 @@ jobs:
           echo "full_sha=${RESOLVED_FULL_SHA}" >> "$GITHUB_OUTPUT"
           echo "Version: ${VERSION}, Ref: ${REF}, SHA: ${RESOLVED_SHA}"
 
-      # pi-gen builds arm64 images via QEMU emulation on x86 runners
+      # pi-gen builds 32-bit armhf (ARMv6-compatible) images via QEMU emulation on x86 runners
       - name: Set up QEMU
         run: sudo apt-get update && sudo apt-get install -y qemu-user-static
 
       - name: Clone pi-gen
-        # Pinned to the 2025-05-06 bookworm-arm64 tag. Tags are immutable in
-        # practice but CAN be force-updated — we verify the commit SHA to detect
-        # any upstream tampering.
+        # Pinned to the 2025-05-06 bookworm-armhf tag (32-bit ARMv6+VFP2 for Pi Zero W).
+        # Tags are immutable in practice but CAN be force-updated — we verify the commit
+        # SHA to detect any upstream tampering.
         env:
-          PIGEN_TAG: 2025-05-06-raspios-bookworm-arm64
-          PIGEN_SHA: 49e1078c1b07ff4948d304e0149d3bc698e0006a
+          PIGEN_TAG: 2025-05-06-raspios-bookworm-armhf
+          PIGEN_SHA: b9f63ee11b79aca73cde356babd2e1139a31c3c6
         run: |
           git clone --depth 1 --branch "$PIGEN_TAG" \
             https://github.com/RPi-Distro/pi-gen.git /tmp/pi-gen
@@ -284,10 +284,13 @@ jobs:
           TAG="litclock-images-${PINNED}"
 
           # Pre-flight: confirm BOTH the tarball AND its .sha256 sidecar exist
-          # on the release. Missing either means the release was published
-          # incompletely (e.g. scripts/release_images.sh was interrupted);
-          # fail fast before kicking off a 30-60 minute pi-gen run.
-          ASSET_NAMES=$(gh release view "$TAG" --json assets --jq '.assets[].name' || true)
+          # on the release. Check this repo first, then fall back to upstream
+          # kapoorankush/litclock (mirroring scripts/download_images.sh) so forks
+          # without their own litclock-images-vN release still build cleanly.
+          ASSET_NAMES=$(gh release view "$TAG" --json assets --jq '.assets[].name' 2>/dev/null || true)
+          if [ -z "$ASSET_NAMES" ]; then
+            ASSET_NAMES=$(gh release view "$TAG" --repo kapoorankush/litclock --json assets --jq '.assets[].name' 2>/dev/null || true)
+          fi
           for NEEDED in "litclock-images.tar.gz" "litclock-images.tar.gz.sha256"; do
             if ! echo "$ASSET_NAMES" | grep -qx "$NEEDED"; then
               echo "::error::Release $TAG is missing required asset: $NEEDED"

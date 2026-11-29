@@ -39,7 +39,7 @@ class TestBootSplash:
     def test_uses_timeout_wrapper(self, boot_content):
         """The eink_display invocation must be wrapped in `timeout` —
         a hung SPI driver could otherwise block boot indefinitely."""
-        assert "timeout 20" in boot_content
+        assert "timeout 40" in boot_content
 
     def test_does_not_invoke_runtheclock_directly(self, boot_content):
         """boot-splash must NOT call runtheclock.sh directly — that races the

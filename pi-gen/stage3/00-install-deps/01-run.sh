@@ -23,6 +23,8 @@ apt-get install -y \
     libharfbuzz-dev \
     libfribidi-dev \
     libxcb1-dev \
+    libopenblas0-pthread \
+    libgfortran5 \
     jq \
     fortunes
 

@@ -12,7 +12,7 @@ set -e
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 REPO_DIR="$(dirname "$SCRIPT_DIR")"
-PI_GEN_TAG="2025-05-06-raspios-bookworm-arm64"
+PI_GEN_TAG="2025-05-06-raspios-bookworm-armhf"
 WORK_DIR="${SCRIPT_DIR}/work"
 
 echo "=== LitClock Image Builder ==="

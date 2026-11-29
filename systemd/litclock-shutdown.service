@@ -127,7 +127,7 @@ Type=oneshot
 RemainAfterExit=yes
 ExecStart=/bin/true
 ExecStop=/home/pi/litclock/scripts/shutdown-splash.sh
-TimeoutStopSec=30
+TimeoutStopSec=45
 StandardOutput=journal
 StandardError=journal
 Environment=LITCLOCK_DIR=/home/pi/litclock

@@ -176,7 +176,7 @@ if [[ -f "$INSTALL_DIR/src/eink_display.py" ]]; then
     # unwinding — a wedged read must not eat the whole TimeoutStopSec
     # budget and leave stale e-ink.
     rc=0
-    timeout 20 $PYTHON src/eink_display.py status "${SPLASH_ARGS[@]}" || rc=$?
+    timeout 35 $PYTHON src/eink_display.py status "${SPLASH_ARGS[@]}" || rc=$?
     # Exit 2 is argparse refusing an option before anything is painted: a
     # painter older than this script (a half-applied tree) does not know
     # --farewell. Paint the screen without the line rather than nothing —
@@ -185,6 +185,6 @@ if [[ -f "$INSTALL_DIR/src/eink_display.py" ]]; then
         echo "shutdown splash: painter refused --farewell; painting without it"
         PLAIN_ARGS=(--catalog-prefix "$PREFIX")
         [[ -n "$TITLE_OVERRIDE" ]] && PLAIN_ARGS+=(-- "$TITLE_OVERRIDE")
-        timeout 20 $PYTHON src/eink_display.py status "${PLAIN_ARGS[@]}" || true
+        timeout 35 $PYTHON src/eink_display.py status "${PLAIN_ARGS[@]}" || true
     fi
 fi

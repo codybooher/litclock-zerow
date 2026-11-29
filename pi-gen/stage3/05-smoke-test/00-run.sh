@@ -455,12 +455,13 @@ echo "-- Python imports (venv, pure-Python deps) --"
 # imports (waveshare_epd, RPi.GPIO, spidev) are not checked here — they
 # require real hardware probing and are verified on real Pis.
 /home/pi/litclock/venv/bin/python3 -c '
-import astral, PIL, qrcode, requests, timezonefinder, urllib3, certifi
+import astral, cffi, freetype, h3, numpy, PIL, qrcode, requests, timezonefinder, urllib3, certifi
 # Successful import is the pass signal. Version-print is informational and
 # must tolerate packages that do not expose __version__ at module level
 # (e.g. qrcode).
 def v(m): return getattr(m, "__version__", "unknown")
-print(f"  OK: astral={v(astral)}, PIL={v(PIL)}, qrcode={v(qrcode)}, "
+print(f"  OK: astral={v(astral)}, cffi={v(cffi)}, freetype={freetype.version()}, "
+      f"h3={v(h3)}, numpy={v(numpy)}, PIL={v(PIL)}, qrcode={v(qrcode)}, "
       f"requests={v(requests)}, tzf={v(timezonefinder)}, "
       f"urllib3={v(urllib3)}, certifi={v(certifi)}")
 '

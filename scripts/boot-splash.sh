@@ -18,5 +18,6 @@ if [[ -f "$INSTALL_DIR/src/eink_display.py" ]]; then
     cd "$INSTALL_DIR" || exit 0
     # litclock-dev#532 bulk extraction: triplet resolves from the language
     # catalog inside the same spawn (boot.splash.starting.*).
-    timeout 20 "$PYTHON" src/eink_display.py status --catalog-prefix boot.splash.starting || true
+    # 40s headroom for single-core ARMv6 (Pi Zero W) early-boot contention.
+    timeout 40 "$PYTHON" src/eink_display.py status --catalog-prefix boot.splash.starting || true
 fi

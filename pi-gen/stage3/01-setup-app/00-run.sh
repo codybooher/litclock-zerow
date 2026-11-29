@@ -25,7 +25,7 @@ cd /home/pi/litclock
 
 # Ensure piwheels is configured in /etc/pip.conf. Raspberry Pi OS ships
 # this by default, but reinforce so on-device pip installs (update.sh)
-# always see pre-built aarch64 wheels and don't fall back to sdist
+# always see pre-built armv6l/armhf wheels and don't fall back to sdist
 # compilation on a gcc-less image (litclock-dev#214). Idempotent: only write if
 # piwheels isn't already configured, so we don't clobber settings a
 # future Pi OS release might add.
